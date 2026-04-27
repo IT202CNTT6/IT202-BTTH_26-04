@@ -39,17 +39,18 @@ INSERT INTO author (full_name, birth_year, nationality) VALUES
 
 
 INSERT INTO books (book_name, category, author_id, price, publish_year) VALUES
-('Mat biec', 'Van hoc', 1, 85000, 1990),
-('Cho toi xin mot ve di tuoi tho', 'Van hoc', 1, 90000, 2008),
+('Mat biec', 'Van hoc', 1, 85000, 2026),
+('Cho toi xin mot ve di tuoi tho', 'Van hoc', 1, 90000, 2023),
 
-('An mang tren chuyen tau', 'Trinh tham', 2, 120000, 1934),
-('Vu an Styles', 'Trinh tham', 2, 110000, 1920),
+('An mang tren chuyen tau', 'Trinh thám', 2, 120000, 2021),
+('Vu an Styles', 'Trinh thám', 2, 110000, 2020),
+('Ghi chép pháp Y', 'Trinh thám', 2, 90000, 2010),
 
-('Dac nhan tam', 'Ky nang', 3, 100000, 1936),
-('Quang ganh lo di va vui song', 'Ky nang', 3, 105000, 1948),
+('Dac nhan tam', 'Ky nang', 3, 100000, 2018),
+('Quang ganh lo di va vui song', 'Ky nang', 3, 105000, 2025),
 
-('Sach ky nang 1', 'Ky nang', 3, 99000, 1950),
-('Sach ky nang 2', 'Ky nang', 3, 98000, 1955);
+('Sach ky nang 1', 'Ky nang', 3, 99000, 2022),
+('Sach ky nang 2', 'Ky nang', 3, 98000, 2019);
 
 
 
@@ -65,3 +66,26 @@ INSERT INTO customers (full_name, email, phone) VALUES
 
 INSERT INTO customers (full_name, email, phone)
 VALUES ('Test User', 'test@gmail.com', '0999999999');
+
+
+
+SELECT *
+FROM books
+WHERE category = 'Trinh thám' AND price < 100000;
+
+
+SELECT *
+FROM customers
+WHERE email LIKE '%@gmail.com';
+
+
+SELECT *
+FROM books
+ORDER BY price DESC
+LIMIT 3;
+
+
+UPDATE books
+SET price = price * 0.9
+WHERE published_year < 2020;
+
